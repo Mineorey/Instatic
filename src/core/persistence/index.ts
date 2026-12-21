@@ -22,7 +22,6 @@ export {
   publishCmsDataRow,
   saveCmsDataRowDraft,
   scheduleCmsDataRowPublish,
-  setCmsDataRowPublishedAt,
   updateCmsDataRowAuthor,
   updateCmsDataRowStatus,
   updateCmsDataRowTable,

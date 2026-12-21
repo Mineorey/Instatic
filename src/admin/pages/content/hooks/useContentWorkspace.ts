@@ -10,7 +10,6 @@ import {
   publishCmsDataRow,
   saveCmsDataRowDraft,
   updateCmsDataRowAuthor,
-  setCmsDataRowPublishedAt,
   updateCmsDataRowTable,
   updateCmsDataTable,
   updateCmsDataRowStatus,
@@ -507,17 +506,6 @@ export function useContentWorkspace({
     return updatedRow
   }
 
-  const updateEntryPublishedAt = async (
-    entry: DataRow,
-    publishedAtIso: string,
-  ) => {
-    setError(null)
-    const updatedRow = await setCmsDataRowPublishedAt(entry.id, publishedAtIso)
-    setEntries((current) => updateRowList(current, updatedRow))
-    if (selectedEntry?.id === entry.id) selectEntry(updatedRow)
-    return updatedRow
-  }
-
   const moveEntryToCollection = async (
     entry: DataRow,
     tableId: string,
@@ -579,7 +567,6 @@ export function useContentWorkspace({
     publishEntry,
     updateEntryStatus,
     updateEntryAuthor,
-    updateEntryPublishedAt,
     moveEntryToCollection,
     moveSelectedEntryToCollection,
   }
